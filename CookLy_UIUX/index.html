@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CookLy helps you discover recipes with ingredients you already have.">
+  <title>CookLy — Make something delicious</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="CookLy home">Cook<span>Ly</span><i>.</i></a>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a class="nav-link active" href="#home" data-page-link="home">Home</a>
+      <a class="nav-link" href="#discover" data-page-link="discover">Discover</a>
+      <a class="nav-link" href="#community" data-page-link="community">Community</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-button" id="savedNav" aria-label="Saved recipes" title="Saved recipes">♡</button>
+      <button class="avatar-button" id="profileNav" aria-label="Open profile">J</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="page active-page" id="homePage" data-page="home">
+      <section class="hero shell">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE INSPIRATION FOR YOUR KITCHEN</div>
+          <h1>What's in your kitchen? <em>Let's make it delicious.</em></h1>
+          <p class="hero-text">Discover meals from the ingredients you already have. Find a recipe, learn something new, and cook along with our community.</p>
+
+          <div class="finder-card">
+            <div class="finder-tabs">
+              <button class="finder-tab active" data-finder-tab="type">⌕ &nbsp; Type ingredients</button>
+              <button class="finder-tab" data-finder-tab="photo">▧ &nbsp; Upload a photo</button>
+            </div>
+            <div class="finder-panel active" id="typePanel">
+              <label class="field-label" for="ingredientInput">WHAT DO YOU HAVE?</label>
+              <div class="ingredient-entry">
+                <input id="ingredientInput" type="text" placeholder="Try eggs, tomatoes, garlic..." autocomplete="off">
+                <button class="add-ingredient" id="addIngredient" aria-label="Add ingredient">+</button>
+              </div>
+              <div class="ingredient-chips" id="ingredientChips">
+                <span class="chip-hint">Add ingredients one at a time</span>
+              </div>
+              <div class="finder-bottom">
+                <span class="tiny-note">No need to have everything.</span>
+                <button class="button button-primary" id="findRecipes">Find recipes <span>→</span></button>
+              </div>
+            </div>
+            <div class="finder-panel" id="photoPanel">
+              <label class="upload-zone" for="ingredientPhoto">
+                <span class="upload-symbol">↥</span>
+                <strong>Drop a kitchen photo here</strong>
+                <span>or browse from your device</span>
+                <small>JPG, PNG or WEBP</small>
+              </label>
+              <input class="visually-hidden" type="file" id="ingredientPhoto" accept="image/png,image/jpeg,image/webp">
+              <div class="photo-preview" id="photoPreview" hidden>
+                <img id="previewImage" alt="Your selected ingredient photo">
+                <div><strong id="previewName">Selected photo</strong><span>Photo ready for ingredient review (demo)</span></div>
+                <button id="removePhoto" class="text-button" type="button">Remove</button>
+              </div>
+              <button class="button button-primary full-button" id="analyzePhoto" disabled>Review detected ingredients <span>→</span></button>
+              <p class="tiny-note">Photo recognition will be connected in a later development phase.</p>
+            </div>
+          </div>
+          <div class="hero-footnote"><span class="mini-avatars">🍳 🥑 🍅</span><span><strong>Shared by curious home cooks.</strong> Made for everyday kitchens.</span></div>
+        </div>
+        <div class="hero-art">
+          <div class="hero-image-wrap">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85" alt="Fresh colorful ingredients ready for cooking">
+          </div>
+          <div class="float-card float-top"><span class="float-icon">✳</span><div><b>Start with what you have</b><small>Little ingredients, big ideas.</small></div></div>
+          <div class="float-card float-bottom"><span class="float-check">✓</span><div><b>Cook together</b><small>Recipes from the community</small></div></div>
+          <span class="hero-spark spark-one">✳</span><span class="hero-spark spark-two">✦</span>
+        </div>
+      </section>
+
+      <section class="shell category-section">
+        <div class="section-top">
+          <div><span class="eyebrow">FOLLOW YOUR CRAVINGS</span><h2>What sounds good today?</h2></div>
+          <button class="subtle-link" data-go="discover">Explore all recipes <span>→</span></button>
+        </div>
+        <div class="category-row">
+          <button class="category-card" data-category="Breakfast"><span>🍳</span><b>Breakfast</b></button>
+          <button class="category-card" data-category="Lunch"><span>🥗</span><b>Lunch</b></button>
+          <button class="category-card" data-category="Dinner"><span>🍲</span><b>Dinner</b></button>
+          <button class="category-card" data-category="Snacks"><span>🥪</span><b>Snacks</b></button>
+          <button class="category-card" data-category="Dessert"><span>🍰</span><b>Desserts</b></button>
+          <button class="category-card" data-category="Vegetarian"><span>🥬</span><b>Veggie-friendly</b></button>
+        </div>
+      </section>
+
+      <section class="featured-section">
+        <div class="shell">
+          <div class="section-top">
+            <div><span class="eyebrow">FROM THE COOKLY COMMUNITY</span><h2>A little something worth making.</h2><p class="section-subtitle">Ideas and kitchen favorites shared by people like you.</p></div>
+            <button class="subtle-link" data-go="discover">Browse community recipes <span>→</span></button>
+          </div>
+          <div class="recipe-grid" id="homeRecipeGrid"></div>
+        </div>
+      </section>
+
+      <section class="how-section shell">
+        <div class="how-copy">
+          <span class="eyebrow">YOUR KITCHEN IS A GOOD PLACE TO START</span>
+          <h2>From what's on your shelf to what's on your plate.</h2>
+          <p>Cooking doesn't need a perfect plan. Start with a few ingredients and let the community inspire you.</p>
+          <button class="button button-dark" data-go="discover">Find your next meal <span>→</span></button>
+        </div>
+        <div class="steps">
+          <article class="step"><span class="step-number">01</span><span class="step-emoji">🥕</span><div><h3>Show what you have</h3><p>Type your ingredients or choose a photo from your kitchen.</p></div></article>
+          <article class="step"><span class="step-number">02</span><span class="step-emoji">📖</span><div><h3>Find a little inspiration</h3><p>Discover recipes and practical tips shared by home cooks.</p></div></article>
+          <article class="step"><span class="step-number">03</span><span class="step-emoji">🍽️</span><div><h3>Make it your own</h3><p>Follow the steps, learn as you go, and enjoy your creation.</p></div></article>
+        </div>
+      </section>
+
+      <section class="community-cta shell">
+        <div><span class="eyebrow light-eyebrow">EVERY COOK HAS SOMETHING TO SHARE</span><h2>Your recipe might become<br>someone's new favorite.</h2><p>Share the food you know how to make. Your public contributor name can stay anonymous.</p><button class="button button-light" data-go="community">Share a recipe <span>→</span></button></div>
+        <div class="cta-art" aria-hidden="true"><span>🥘</span><i>✳</i><b>✦</b></div>
+      </section>
+    </section>
+
+    <!-- DISCOVER -->
+    <section class="page shell inner-page" id="discoverPage" data-page="discover">
+      <div class="page-heading"><span class="eyebrow">A TABLE FULL OF IDEAS</span><h1>Discover something <em>delicious.</em></h1><p>Browse community recipes and find a little inspiration for your next meal.</p></div>
+      <div class="discover-tools">
+        <label class="discover-search"><span>⌕</span><input id="discoverSearch" placeholder="Search recipes or ingredients..." type="search"></label>
+        <select id="difficultyFilter" aria-label="Filter by difficulty"><option value="">All skill levels</option><option>Easy</option><option>Medium</option></select>
+        <select id="timeFilter" aria-label="Filter by cooking time"><option value="999">Any cooking time</option><option value="20">20 minutes or less</option><option value="40">40 minutes or less</option></select>
+      </div>
+      <div class="filter-chips" id="discoverCategories">
+        <button class="filter-chip selected" data-filter-category="All">All recipes</button>
+        <button class="filter-chip" data-filter-category="Breakfast">Breakfast</button>
+        <button class="filter-chip" data-filter-category="Lunch">Lunch</button>
+        <button class="filter-chip" data-filter-category="Dinner">Dinner</button>
+        <button class="filter-chip" data-filter-category="Snacks">Snacks</button>
+        <button class="filter-chip" data-filter-category="Dessert">Desserts</button>
+        <button class="filter-chip" data-filter-category="Vegetarian">Vegetarian</button>
+      </div>
+      <div class="results-heading"><div><h2 id="resultsTitle">Community favorites</h2><span id="resultsCount">Showing recipes shared by the community</span></div><select id="sortRecipes" aria-label="Sort recipes"><option value="popular">Most loved</option><option value="quick">Quickest first</option><option value="newest">Recently added</option></select></div>
+      <div class="recipe-grid discover-grid" id="discoverRecipeGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><span>🥣</span><h3>No recipes found just yet</h3><p>Try another search or clear a filter.</p><button class="button button-primary" id="clearFilters">Clear filters</button></div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section class="page shell inner-page" id="communityPage" data-page="community">
+      <div class="page-heading"><span class="eyebrow">GOOD FOOD IS BETTER SHARED</span><h1>Share a little <em>kitchen wisdom.</em></h1><p>Have a recipe you love? Pass it along. Your public contributor name is generated for you.</p></div>
+      <div class="community-layout">
+        <form class="form-card" id="recipeForm">
+          <div class="form-heading"><span class="form-icon">✎</span><div><h2>Share your recipe</h2><p>Fields marked with * are required.</p></div></div>
+          <label class="form-label">Recipe name *<input required name="title" maxlength="90" placeholder="e.g. My family's garlic fried rice"></label>
+          <label class="form-label">A little about this dish<textarea required name="description" rows="3" maxlength="400" placeholder="What makes this recipe special?"></textarea></label>
+          <div class="form-row">
+            <label class="form-label">Category *<select name="category" required><option value="">Choose a category</option><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snacks</option><option>Dessert</option><option>Vegetarian</option></select></label>
+            <label class="form-label">Difficulty<select name="difficulty"><option>Easy</option><option>Medium</option></select></label>
+          </div>
+          <div class="form-row">
+            <label class="form-label">Prep time (minutes)<input name="prep" type="number" min="0" max="600" value="10"></label>
+            <label class="form-label">Cook time (minutes)<input name="cook" type="number" min="0" max="600" value="20"></label>
+            <label class="form-label">Servings<input name="servings" type="number" min="1" max="50" value="2"></label>
+          </div>
+          <label class="form-label">Ingredients *<textarea required name="ingredients" rows="4" placeholder="One ingredient per line, e.g.&#10;2 eggs&#10;1 tomato&#10;1 clove garlic"></textarea></label>
+          <label class="form-label">Cooking instructions *<textarea required name="steps" rows="5" placeholder="Write each step on a new line."></textarea></label>
+          <label class="form-label">Cooking tips (optional)<textarea name="tips" rows="2" placeholder="Any helpful tips for someone making this?"></textarea></label>
+          <div class="anonymous-note"><span>◉</span><div><strong>Your public name: Anonymous Cook #<span id="previewCookId">4821</span></strong><small>Your real name and email won't appear on the recipe.</small></div></div>
+          <button class="button button-primary full-button" type="submit">Preview community recipe <span>→</span></button>
+          <p class="form-disclaimer">This is a front-end demo. Your recipe preview is stored only in this browser and is not published online.</p>
+        </form>
+        <aside class="community-aside"><div class="aside-illustration">🍲</div><h3>Every recipe has a story.</h3><p>Maybe it's a meal you learned at home, a quick lunch you figured out, or a dish you make your own way.</p><div class="aside-rule"></div><strong>A few sharing reminders</strong><ul><li>List ingredients and quantities clearly.</li><li>Write steps in the order they happen.</li><li>Mention common allergens where relevant.</li><li>Keep tips kind, useful, and respectful.</li></ul></aside>
+      </div>
+    </section>
+
+    <!-- SAVED -->
+    <section class="page shell inner-page" id="savedPage" data-page="saved">
+      <div class="page-heading"><span class="eyebrow">KEEP THE GOOD ONES CLOSE</span><h1>Your saved <em>recipes.</em></h1><p>A little collection of things you might want to cook later.</p></div>
+      <div class="recipe-grid" id="savedRecipeGrid"></div>
+      <div class="empty-state" id="savedEmpty"><span>♡</span><h3>Your recipe box is waiting</h3><p>Tap the heart on a recipe to save it here.</p><button class="button button-primary" data-go="discover">Explore recipes</button></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="page shell inner-page" id="profilePage" data-page="profile">
+      <div class="page-heading"><span class="eyebrow">YOUR LITTLE CORNER OF COOKLY</span><h1>Hello, <em>home cook.</em></h1><p>This demo profile keeps your activity on this device only.</p></div>
+      <div class="profile-card"><div class="profile-avatar">J</div><div><span class="eyebrow">COMMUNITY MEMBER</span><h2>Anonymous Cook #4821</h2><p>Curious cook · Sharing one recipe at a time</p></div><button class="button button-outline" data-go="community">Share a recipe</button></div>
+      <div class="profile-stats"><div><strong id="savedCount">0</strong><span>Saved recipes</span></div><div><strong id="submittedCount">0</strong><span>My recipe previews</span></div><div><strong>Community</strong><span>Cooking together</span></div></div>
+      <div class="profile-note"><strong>Privacy note</strong><p>This is a sample profile. Account registration, secure login, and server-side anonymous usernames will be developed when the backend is added.</p></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-main"><div><a class="brand footer-brand" href="#home">Cook<span>Ly</span><i>.</i></a><p>Find inspiration in your ingredients.<br>Share what you know. Cook together.</p></div><div><b>Explore</b><a href="#discover" data-page-link="discover">Discover recipes</a><a href="#home" data-page-link="home">Ingredient finder</a></div><div><b>Community</b><a href="#community" data-page-link="community">Share a recipe</a><a href="#saved" data-page-link="saved">Saved recipes</a></div><div class="footer-quote">✳<p>A recipe is even better<br>when it's shared.</p></div></div>
+    <div class="shell footer-bottom"><span>© 2026 CookLy · A community cooking concept</span><span>Cook with what you have. Share what you know.</span></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="recipe-dialog" id="recipeDialog">
+    <button class="dialog-close" id="closeDialog" aria-label="Close recipe preview">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+</body>
+</html>
